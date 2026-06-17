@@ -4,11 +4,29 @@
 import random
 
 
+def choose_difficulty():
+    """选择难度，返回最大数字"""
+    print("🎮 选择难度：")
+    print("  1. 简单 (1-50)")
+    print("  2. 中等 (1-100)")
+    print("  3. 困难 (1-200)")
+    while True:
+        choice = input("请输入 1/2/3: ").strip()
+        if choice == "1":
+            return 50
+        elif choice == "2":
+            return 100
+        elif choice == "3":
+            return 200
+        print("⚠️  请输入 1、2 或 3")
+
+
 def play():
-    answer = random.randint(1, 100)
+    max_num = choose_difficulty()
+    answer = random.randint(1, max_num)
     attempts = 0
 
-    print("🎯 我想了一个 1-100 之间的数字，猜猜看？")
+    print(f"🎯 我想了一个 1-{max_num} 之间的数字，猜猜看？")
 
     while True:
         try:

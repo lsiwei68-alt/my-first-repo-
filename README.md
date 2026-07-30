@@ -10,8 +10,9 @@
 2. 复习 [第 1 课：单关节 PD 控制](lessons/lesson_01_pd_control/README.md)。
 3. 复习 [第 2 课：轨迹生成与跟踪](lessons/lesson_02_trajectory_control/README.md)。
 4. 复习 [第 3 课：二维二连杆正运动学](lessons/lesson_03_forward_kinematics/README.md)。
-5. 开始 [第 4 课：解析IK与最近解](lessons/lesson_04_inverse_kinematics/README.md)。
-6. 在 [学习进度](docs/progress.md) 中记录实验结论。
+5. 复习 [第 4 课：解析IK与最近解](lessons/lesson_04_inverse_kinematics/README.md)。
+6. 开始 [第 5 课：关节限位与IK可行性](lessons/lesson_05_joint_limits/README.md)。
+7. 在 [学习进度](docs/progress.md) 中记录实验结论。
 
 运行第一课：
 
@@ -51,6 +52,14 @@ python -m lessons.lesson_04_inverse_kinematics.inverse_kinematics
 
 它会计算同一末端目标的两个IK解，并根据当前关节角选择最近解。
 
+运行第五课：
+
+```bash
+python -m lessons.lesson_05_joint_limits.joint_limits
+```
+
+它会先根据关节限位过滤IK解，再从剩余可行解中选择最近解。
+
 ## 仓库结构
 
 ```text
@@ -62,7 +71,8 @@ python -m lessons.lesson_04_inverse_kinematics.inverse_kinematics
 │   ├── lesson_01_pd_control/          # 第一课：闭环、PD、控制周期
 │   ├── lesson_02_trajectory_control/  # 第二课：轨迹生成与跟踪
 │   ├── lesson_03_forward_kinematics/  # 第三课：二维二连杆FK
-│   └── lesson_04_inverse_kinematics/  # 第四课：解析IK与最近解
+│   ├── lesson_04_inverse_kinematics/  # 第四课：解析IK与最近解
+│   └── lesson_05_joint_limits/        # 第五课：关节限位与IK可行性
 ├── tests/                     # 可重复验证
 ├── guess.py                   # 原有 Git/GitHub 练习，保留
 └── requirements.txt

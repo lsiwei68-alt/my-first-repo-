@@ -25,6 +25,7 @@ python3 lessons/lesson_01_pd_control/pd_control.py
 - 最终位置：
 - 最终误差：
 - 最大位置：
+- 曲线文件：
 - 现象：
 
 ### 对照实验
@@ -50,4 +51,3 @@ python3 lessons/lesson_01_pd_control/pd_control.py
 - 报错全文：
 - 我认为的原因：
 - 已尝试的方法：
-

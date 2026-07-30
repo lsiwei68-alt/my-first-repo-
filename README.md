@@ -13,12 +13,16 @@
 运行第一课：
 
 ```bash
-python3 -m pip install -r requirements.txt
-python3 lessons/lesson_01_pd_control/pd_control.py
-python3 -m unittest discover -s tests -v
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python lessons/lesson_01_pd_control/pd_control.py
+python -m lessons.lesson_01_pd_control.compare_pd
+python -m unittest discover -s tests -v
 ```
 
-预期看到关节从 `0 rad` 收敛到接近 `1 rad`，以及全部测试通过。
+预期看到关节从 `0 rad` 收敛到接近 `1 rad`，在 `outputs/` 下生成
+单次响应图和PD参数对比图，以及全部测试通过。
 
 ## 仓库结构
 

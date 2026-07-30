@@ -38,11 +38,39 @@ K_p(q_{target}-q)
 \tau = K_p(q_{target}-q)-K_d\dot q
 \]
 
+## 准备环境
+
+在仓库根目录执行：
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+以后进入新的终端，只需重新执行：
+
+```bash
+source .venv/bin/activate
+```
+
 ## 第一步：运行基准实验
 
 ```bash
-python3 lessons/lesson_01_pd_control/pd_control.py
+python lessons/lesson_01_pd_control/pd_control.py
 ```
+
+程序会同时生成：
+
+```text
+outputs/lesson_01_pd_response.png
+```
+
+图中包含三条时间曲线：
+
+- 目标角与实际角
+- 关节速度
+- PD输出力矩
 
 默认设置：
 
@@ -56,28 +84,43 @@ Kd        = 5
 力矩限制  = ±20 N·m
 ```
 
-## 第二步：做三组对照
+## 第二步：直接生成三组对比曲线
 
 先写下预测，再运行：
 
 ```bash
-# 几乎没有主动阻尼：是否会持续振荡？
-python3 lessons/lesson_01_pd_control/pd_control.py --kp 25 --kd 0
-
-# 基准
-python3 lessons/lesson_01_pd_control/pd_control.py --kp 25 --kd 5
-
-# 更大的比例增益：更快，还是更容易超调？
-python3 lessons/lesson_01_pd_control/pd_control.py --kp 100 --kd 5
+python -m lessons.lesson_01_pd_control.compare_pd
 ```
 
-把结果填入 `docs/progress.md`。
+对比图保存在：
 
-## 第三步：导出完整轨迹
+```text
+outputs/lesson_01_pd_comparison.png
+```
+
+它把下面三组曲线画在同一坐标系：
+
+```text
+低阻尼：Kp=25,  Kd=0
+基准：  Kp=25,  Kd=5
+高P：   Kp=100, Kd=5
+```
+
+先重点看位置图：
+
+- `Kd=0` 是否持续来回穿过目标角？
+- `Kp=100` 是否上升更快，但超调更大？
+
+再观察速度和力矩图，解释位置曲线为什么不同。把结果填入
+`docs/progress.md`。
+
+## 第三步：自定义参数和导出轨迹
 
 ```bash
-python3 lessons/lesson_01_pd_control/pd_control.py \
-  --kp 25 --kd 5 --csv outputs/lesson_01_baseline.csv
+python lessons/lesson_01_pd_control/pd_control.py \
+  --kp 40 --kd 8 \
+  --csv outputs/lesson_01_custom.csv \
+  --plot outputs/lesson_01_custom.png
 ```
 
 CSV中包含：
@@ -86,12 +129,19 @@ CSV中包含：
 time_s,target_rad,position_rad,velocity_rad_s,torque_nm
 ```
 
-你可以用任意绘图工具画出目标角、实际角和力矩曲线。
+如果本机有图形桌面，可以增加 `--show` 打开交互窗口：
+
+```bash
+python lessons/lesson_01_pd_control/pd_control.py --show
+```
+
+在远程服务器上不要使用 `--show`，直接下载或打开生成的PNG。只想运行
+数值仿真而不画图时使用 `--no-plot`。
 
 ## 第四步：运行测试
 
 ```bash
-python3 -m unittest discover -s tests -v
+python -m unittest discover -s tests -v
 ```
 
 测试不是为了证明控制参数“最好”，而是保护以下基本约束：
@@ -123,4 +173,3 @@ policy action
 3. 目标角不变时，PD是否仍然需要每个周期重新计算？
 4. 如果实际控制周期从2 ms变成20 ms，可能发生什么？
 5. 在SONIC链路中，Policy和PD控制器分别解决什么问题？
-

@@ -1,10 +1,13 @@
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 from lessons.lesson_01_pd_control.pd_control import (
     JointParameters,
     JointState,
     PDGains,
     pd_torque,
+    plot_experiments,
     simulate,
 )
 
@@ -32,6 +35,14 @@ class PDControlTest(unittest.TestCase):
     def test_negative_gain_is_rejected(self) -> None:
         with self.assertRaises(ValueError):
             simulate(gains=PDGains(kp=-1.0, kd=0.0))
+
+    def test_plot_is_written(self) -> None:
+        samples = simulate(duration=0.02)
+        with TemporaryDirectory() as directory:
+            output_path = Path(directory) / "response.png"
+            plot_experiments([("test", samples)], output_path)
+            self.assertTrue(output_path.is_file())
+            self.assertGreater(output_path.stat().st_size, 0)
 
 
 if __name__ == "__main__":

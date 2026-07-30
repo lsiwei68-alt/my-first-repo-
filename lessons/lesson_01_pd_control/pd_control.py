@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Sequence
@@ -151,6 +152,80 @@ def write_csv(samples: Sequence[Sample], path: Path) -> None:
             )
 
 
+def plot_experiments(
+    experiments: Sequence[tuple[str, Sequence[Sample]]],
+    path: Path,
+    show: bool = False,
+) -> None:
+    """Plot position, velocity, and torque for one or more experiments."""
+
+    if not experiments:
+        raise ValueError("at least one experiment is required")
+    if any(not samples for _, samples in experiments):
+        raise ValueError("cannot plot an empty trajectory")
+
+    matplotlib_config = Path("outputs/.matplotlib")
+    matplotlib_config.mkdir(parents=True, exist_ok=True)
+    os.environ.setdefault("MPLCONFIGDIR", str(matplotlib_config))
+
+    import matplotlib
+
+    if not show:
+        matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    figure, axes = plt.subplots(3, 1, figsize=(10, 9), sharex=True)
+    position_axis, velocity_axis, torque_axis = axes
+
+    first_samples = experiments[0][1]
+    position_axis.plot(
+        [sample.time for sample in first_samples],
+        [sample.target for sample in first_samples],
+        color="black",
+        linestyle="--",
+        linewidth=1.5,
+        label="target",
+    )
+
+    for label, samples in experiments:
+        times = [sample.time for sample in samples]
+        position_axis.plot(
+            times,
+            [sample.position for sample in samples],
+            linewidth=1.5,
+            label=label,
+        )
+        velocity_axis.plot(
+            times,
+            [sample.velocity for sample in samples],
+            linewidth=1.5,
+            label=label,
+        )
+        torque_axis.plot(
+            times,
+            [sample.torque for sample in samples],
+            linewidth=1.5,
+            label=label,
+        )
+
+    position_axis.set_ylabel("position (rad)")
+    velocity_axis.set_ylabel("velocity (rad/s)")
+    torque_axis.set_ylabel("torque (N·m)")
+    torque_axis.set_xlabel("time (s)")
+    position_axis.set_title("Closed-loop PD response")
+
+    for axis in axes:
+        axis.grid(True, alpha=0.3)
+        axis.legend(loc="best")
+
+    figure.tight_layout()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    figure.savefig(path, dpi=160)
+    if show:
+        plt.show()
+    plt.close(figure)
+
+
 def summarize(samples: Sequence[Sample]) -> str:
     if not samples:
         raise ValueError("cannot summarize an empty trajectory")
@@ -184,6 +259,22 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--damping", type=float, default=0.1)
     parser.add_argument("--torque-limit", type=float, default=20.0)
     parser.add_argument("--csv", type=Path, help="optional output trajectory path")
+    parser.add_argument(
+        "--plot",
+        type=Path,
+        default=Path("outputs/lesson_01_pd_response.png"),
+        help="output PNG path",
+    )
+    parser.add_argument(
+        "--no-plot",
+        action="store_true",
+        help="do not generate a PNG",
+    )
+    parser.add_argument(
+        "--show",
+        action="store_true",
+        help="open an interactive plot window in addition to saving the PNG",
+    )
     return parser.parse_args()
 
 
@@ -204,8 +295,11 @@ def main() -> None:
     if args.csv is not None:
         write_csv(samples, args.csv)
         print(f"  trajectory:     {args.csv}")
+    if not args.no_plot:
+        label = f"Kp={args.kp:g}, Kd={args.kd:g}"
+        plot_experiments([(label, samples)], args.plot, show=args.show)
+        print(f"  plot:           {args.plot}")
 
 
 if __name__ == "__main__":
     main()
-

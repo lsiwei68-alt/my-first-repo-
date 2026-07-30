@@ -7,8 +7,9 @@
 ## 从这里开始
 
 1. 阅读 [24 周学习计划](docs/learning-plan.md)。
-2. 完成 [第 1 课：单关节 PD 控制](lessons/lesson_01_pd_control/README.md)。
-3. 在 [学习进度](docs/progress.md) 中记录实验结论。
+2. 复习 [第 1 课：单关节 PD 控制](lessons/lesson_01_pd_control/README.md)。
+3. 开始 [第 2 课：轨迹生成与跟踪](lessons/lesson_02_trajectory_control/README.md)。
+4. 在 [学习进度](docs/progress.md) 中记录实验结论。
 
 运行第一课：
 
@@ -24,6 +25,14 @@ python -m unittest discover -s tests -v
 预期看到关节从 `0 rad` 收敛到接近 `1 rad`，在 `outputs/` 下生成
 单次响应图和PD参数对比图，以及全部测试通过。
 
+运行第二课：
+
+```bash
+python -m lessons.lesson_02_trajectory_control.trajectory_control
+```
+
+它会比较阶跃、匀速直线和三次平滑轨迹。
+
 ## 仓库结构
 
 ```text
@@ -32,7 +41,8 @@ python -m unittest discover -s tests -v
 │   ├── learning-plan.md       # 24 周路线和阶段验收标准
 │   └── progress.md            # 学习日志与实验记录
 ├── lessons/
-│   └── lesson_01_pd_control/  # 第一课：闭环、PD、控制周期
+│   ├── lesson_01_pd_control/          # 第一课：闭环、PD、控制周期
+│   └── lesson_02_trajectory_control/  # 第二课：轨迹生成与跟踪
 ├── tests/                     # 可重复验证
 ├── guess.py                   # 原有 Git/GitHub 练习，保留
 └── requirements.txt

@@ -1,11 +1,55 @@
-# 我的第一个仓库
+# Embodied Robotics Learning Lab
 
-这是我的第一个 GitHub 仓库 🎉
+这是一个从机器人基础控制出发，逐步学习强化学习、人形运动控制和具身智能的公开学习仓库。
 
-## 这是什么
+现阶段不依赖真实机器人，也不依赖公司内部代码或数据。所有练习都应基于公开资料、公开资产和自己的实现。
 
-一个学习 Git 和 GitHub 的练手项目。
+## 从这里开始
 
-## 作者
+1. 阅读 [24 周学习计划](docs/learning-plan.md)。
+2. 完成 [第 1 课：单关节 PD 控制](lessons/lesson_01_pd_control/README.md)。
+3. 在 [学习进度](docs/progress.md) 中记录实验结论。
 
-yanjw4
+运行第一课：
+
+```bash
+python3 -m pip install -r requirements.txt
+python3 lessons/lesson_01_pd_control/pd_control.py
+python3 -m unittest discover -s tests -v
+```
+
+预期看到关节从 `0 rad` 收敛到接近 `1 rad`，以及全部测试通过。
+
+## 仓库结构
+
+```text
+.
+├── docs/
+│   ├── learning-plan.md       # 24 周路线和阶段验收标准
+│   └── progress.md            # 学习日志与实验记录
+├── lessons/
+│   └── lesson_01_pd_control/  # 第一课：闭环、PD、控制周期
+├── tests/                     # 可重复验证
+├── guess.py                   # 原有 Git/GitHub 练习，保留
+└── requirements.txt
+```
+
+## 学习原则
+
+- 先理解闭环，再训练神经网络。
+- 每个项目都明确 observation、action、控制频率和评价指标。
+- 每次实验只改变少数变量，并保存配置、随机种子和结果。
+- 不只展示成功视频，也记录失败现象和原因。
+- 不复制或改写公司内部源码、配置、模型、数据、日志或文档。
+
+## 后续主题
+
+```text
+PD 与轨迹控制
+  → FK / IK / Jacobian
+  → Gymnasium 与最小 PPO
+  → Isaac Lab 并行训练
+  → G1 Motion Tracking
+  → ONNX 与 Isaac Lab → MuJoCo Sim2Sim
+  → 模仿学习或 VLA
+```

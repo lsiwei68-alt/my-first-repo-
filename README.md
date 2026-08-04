@@ -17,8 +17,9 @@
 9. 复习 [第 8 课：Jacobian逆与速度IK](lessons/lesson_08_velocity_ik/README.md)。
 10. 复习 [第 9 课：Jacobian奇异点](lessons/lesson_09_singularity/README.md)。
 11. 复习 [第 10 课：阻尼最小二乘速度IK](lessons/lesson_10_damped_least_squares/README.md)。
-12. 开始 [第 11 课：单关节动力学与重力补偿](lessons/lesson_11_gravity_compensation/README.md)。
-13. 在 [学习进度](docs/progress.md) 中记录实验结论。
+12. 复习 [第 11 课：单关节动力学与重力补偿](lessons/lesson_11_gravity_compensation/README.md)。
+13. 开始 [第 12 课：第一个Gymnasium机器人环境](lessons/lesson_12_gymnasium_env/README.md)。
+14. 在 [学习进度](docs/progress.md) 中记录实验结论。
 
 运行第一课：
 
@@ -114,6 +115,14 @@ python -m lessons.lesson_11_gravity_compensation.gravity_compensation
 
 它会比较单关节摆在纯PD和PD加重力补偿下的角度、误差与力矩。
 
+运行第十二课：
+
+```bash
+python -m lessons.lesson_12_gymnasium_env.pendulum_env
+```
+
+它会运行零动作、随机动作和手写PD策略，展示强化学习环境的完整交互循环。
+
 ## 仓库结构
 
 ```text
@@ -132,7 +141,8 @@ python -m lessons.lesson_11_gravity_compensation.gravity_compensation
 │   ├── lesson_08_velocity_ik/         # 第八课：Jacobian逆与速度IK
 │   ├── lesson_09_singularity/         # 第九课：Jacobian奇异点
 │   ├── lesson_10_damped_least_squares/ # 第十课：阻尼最小二乘速度IK
-│   └── lesson_11_gravity_compensation/ # 第十一课：动力学与重力补偿
+│   ├── lesson_11_gravity_compensation/ # 第十一课：动力学与重力补偿
+│   └── lesson_12_gymnasium_env/        # 第十二课：Gymnasium环境接口
 ├── tests/                     # 可重复验证
 ├── guess.py                   # 原有 Git/GitHub 练习，保留
 └── requirements.txt

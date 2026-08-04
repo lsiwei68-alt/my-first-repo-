@@ -23,9 +23,12 @@
 - [x] 第 11 课：区分运动学与动力学
 - [x] 第 11 课：理解惯量、重力、阻尼与驱动力矩
 - [x] 第 11 课：理解纯PD稳态误差和重力补偿
-- [ ] 第 12 课：理解observation、action与reward
-- [ ] 第 12 课：区分terminated和truncated
-- [ ] 第 12 课：理解policy频率、physics频率与decimation
+- [x] 第 12 课：理解observation、action与reward
+- [x] 第 12 课：区分terminated和truncated
+- [x] 第 12 课：理解policy频率、physics频率与decimation
+- [ ] 第 13 课：理解MDP的状态、动作、转移和奖励
+- [ ] 第 13 课：区分reward、return和reward-to-go
+- [ ] 第 13 课：理解折扣因子gamma
 
 ## 第 1 课实验记录
 
@@ -291,6 +294,17 @@ decimation：10
 4. reward由哪三个部分组成：
 5. terminated和truncated的区别：
 6. 为什么训练前要先运行零动作、随机动作和手写策略：
+
+## 第 13 课实验记录
+
+记录：
+
+1. 当前单杆任务中的状态、动作、转移、奖励分别是什么：
+2. 一条trajectory包含哪些数据：
+3. 为什么零动作的第一步reward高于专家动作：
+4. 为什么专家策略的整段return仍显著更高：
+5. gamma=0、0.9、0.99、1分别怎样看待未来奖励：
+6. 为什么机器人任务通常不能只优化当前一步reward：
 
 ## 问题清单
 

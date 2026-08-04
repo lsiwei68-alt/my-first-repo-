@@ -18,8 +18,9 @@
 10. 复习 [第 9 课：Jacobian奇异点](lessons/lesson_09_singularity/README.md)。
 11. 复习 [第 10 课：阻尼最小二乘速度IK](lessons/lesson_10_damped_least_squares/README.md)。
 12. 复习 [第 11 课：单关节动力学与重力补偿](lessons/lesson_11_gravity_compensation/README.md)。
-13. 开始 [第 12 课：第一个Gymnasium机器人环境](lessons/lesson_12_gymnasium_env/README.md)。
-14. 在 [学习进度](docs/progress.md) 中记录实验结论。
+13. 复习 [第 12 课：第一个Gymnasium机器人环境](lessons/lesson_12_gymnasium_env/README.md)。
+14. 开始 [第 13 课：MDP、轨迹与折扣回报](lessons/lesson_13_mdp_return/README.md)。
+15. 在 [学习进度](docs/progress.md) 中记录实验结论。
 
 运行第一课：
 
@@ -123,6 +124,14 @@ python -m lessons.lesson_12_gymnasium_env.pendulum_env
 
 它会运行零动作、随机动作和手写PD策略，展示强化学习环境的完整交互循环。
 
+运行第十三课：
+
+```bash
+python -m lessons.lesson_13_mdp_return.mdp_return
+```
+
+它会比较单步reward与整段return，展示折扣因子如何改变策略对未来奖励的重视程度。
+
 ## 仓库结构
 
 ```text
@@ -142,7 +151,8 @@ python -m lessons.lesson_12_gymnasium_env.pendulum_env
 │   ├── lesson_09_singularity/         # 第九课：Jacobian奇异点
 │   ├── lesson_10_damped_least_squares/ # 第十课：阻尼最小二乘速度IK
 │   ├── lesson_11_gravity_compensation/ # 第十一课：动力学与重力补偿
-│   └── lesson_12_gymnasium_env/        # 第十二课：Gymnasium环境接口
+│   ├── lesson_12_gymnasium_env/        # 第十二课：Gymnasium环境接口
+│   └── lesson_13_mdp_return/           # 第十三课：MDP与折扣回报
 ├── tests/                     # 可重复验证
 ├── guess.py                   # 原有 Git/GitHub 练习，保留
 └── requirements.txt

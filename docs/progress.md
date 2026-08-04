@@ -26,9 +26,12 @@
 - [x] 第 12 课：理解observation、action与reward
 - [x] 第 12 课：区分terminated和truncated
 - [x] 第 12 课：理解policy频率、physics频率与decimation
-- [ ] 第 13 课：理解MDP的状态、动作、转移和奖励
-- [ ] 第 13 课：区分reward、return和reward-to-go
-- [ ] 第 13 课：理解折扣因子gamma
+- [x] 第 13 课：理解MDP的状态、动作、转移和奖励
+- [x] 第 13 课：区分reward、return和reward-to-go
+- [x] 第 13 课：理解折扣因子gamma
+- [ ] 第 14 课：理解V评价状态、Q评价状态动作对
+- [ ] 第 14 课：理解Advantage是相对当前策略平均水平
+- [ ] 第 14 课：理解Value如何估计尚未发生的未来
 
 ## 第 1 课实验记录
 
@@ -305,6 +308,26 @@ decimation：10
 4. 为什么专家策略的整段return仍显著更高：
 5. gamma=0、0.9、0.99、1分别怎样看待未来奖励：
 6. 为什么机器人任务通常不能只优化当前一步reward：
+
+## 第 14 课实验记录
+
+当前策略在第一步随机选择：
+
+```text
+action=-1，概率0.2
+action= 0，概率0.3
+action=+1，概率0.5
+随后都使用专家策略
+```
+
+记录：
+
+1. 三个第一步动作的Q值：
+2. 按动作概率加权得到的V值：
+3. 三个动作各自的Advantage：
+4. 为什么所有Advantage按策略概率加权后的均值为0：
+5. 为什么高return不一定意味着该动作值得加强：
+6. `r + gamma * V(next_state)`在估计什么：
 
 ## 问题清单
 

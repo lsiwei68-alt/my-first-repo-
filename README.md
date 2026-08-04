@@ -15,8 +15,9 @@
 7. 复习 [第 6 课：旋转矩阵与齐次变换](lessons/lesson_06_rotation_matrices/README.md)。
 8. 复习 [第 7 课：Jacobian正向速度映射](lessons/lesson_07_jacobian/README.md)。
 9. 复习 [第 8 课：Jacobian逆与速度IK](lessons/lesson_08_velocity_ik/README.md)。
-10. 开始 [第 9 课：Jacobian奇异点](lessons/lesson_09_singularity/README.md)。
-11. 在 [学习进度](docs/progress.md) 中记录实验结论。
+10. 复习 [第 9 课：Jacobian奇异点](lessons/lesson_09_singularity/README.md)。
+11. 开始 [第 10 课：阻尼最小二乘速度IK](lessons/lesson_10_damped_least_squares/README.md)。
+12. 在 [学习进度](docs/progress.md) 中记录实验结论。
 
 运行第一课：
 
@@ -96,6 +97,14 @@ python -m lessons.lesson_09_singularity.singularity
 
 它会用速度椭圆、奇异值和条件数展示伸直姿态如何丢失运动方向。
 
+运行第十课：
+
+```bash
+python -m lessons.lesson_10_damped_least_squares.damped_least_squares
+```
+
+它会比较伪逆与DLS在奇异点附近的关节速度、末端残差和奇异方向增益。
+
 ## 仓库结构
 
 ```text
@@ -112,7 +121,8 @@ python -m lessons.lesson_09_singularity.singularity
 │   ├── lesson_06_rotation_matrices/   # 第六课：旋转矩阵与齐次变换
 │   ├── lesson_07_jacobian/            # 第七课：Jacobian正向速度映射
 │   ├── lesson_08_velocity_ik/         # 第八课：Jacobian逆与速度IK
-│   └── lesson_09_singularity/         # 第九课：Jacobian奇异点
+│   ├── lesson_09_singularity/         # 第九课：Jacobian奇异点
+│   └── lesson_10_damped_least_squares/ # 第十课：阻尼最小二乘速度IK
 ├── tests/                     # 可重复验证
 ├── guess.py                   # 原有 Git/GitHub 练习，保留
 └── requirements.txt

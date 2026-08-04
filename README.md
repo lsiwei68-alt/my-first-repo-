@@ -13,8 +13,9 @@
 5. 复习 [第 4 课：解析IK与最近解](lessons/lesson_04_inverse_kinematics/README.md)。
 6. 复习 [第 5 课：关节限位与IK可行性](lessons/lesson_05_joint_limits/README.md)。
 7. 复习 [第 6 课：旋转矩阵与齐次变换](lessons/lesson_06_rotation_matrices/README.md)。
-8. 开始 [第 7 课：Jacobian正向速度映射](lessons/lesson_07_jacobian/README.md)。
-9. 在 [学习进度](docs/progress.md) 中记录实验结论。
+8. 复习 [第 7 课：Jacobian正向速度映射](lessons/lesson_07_jacobian/README.md)。
+9. 开始 [第 8 课：Jacobian逆与速度IK](lessons/lesson_08_velocity_ik/README.md)。
+10. 在 [学习进度](docs/progress.md) 中记录实验结论。
 
 运行第一课：
 
@@ -78,6 +79,14 @@ python -m lessons.lesson_07_jacobian.jacobian
 
 它会从FK求导，并可视化每个关节速度对末端速度的贡献。
 
+运行第八课：
+
+```bash
+python -m lessons.lesson_08_velocity_ik.velocity_ik
+```
+
+它会把期望末端速度反解成关节速度，并逐周期跟踪笛卡尔直线。
+
 ## 仓库结构
 
 ```text
@@ -92,7 +101,8 @@ python -m lessons.lesson_07_jacobian.jacobian
 │   ├── lesson_04_inverse_kinematics/  # 第四课：解析IK与最近解
 │   ├── lesson_05_joint_limits/        # 第五课：关节限位与IK可行性
 │   ├── lesson_06_rotation_matrices/   # 第六课：旋转矩阵与齐次变换
-│   └── lesson_07_jacobian/            # 第七课：Jacobian正向速度映射
+│   ├── lesson_07_jacobian/            # 第七课：Jacobian正向速度映射
+│   └── lesson_08_velocity_ik/         # 第八课：Jacobian逆与速度IK
 ├── tests/                     # 可重复验证
 ├── guess.py                   # 原有 Git/GitHub 练习，保留
 └── requirements.txt

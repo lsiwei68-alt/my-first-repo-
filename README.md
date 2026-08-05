@@ -20,8 +20,9 @@
 12. 复习 [第 11 课：单关节动力学与重力补偿](lessons/lesson_11_gravity_compensation/README.md)。
 13. 复习 [第 12 课：第一个Gymnasium机器人环境](lessons/lesson_12_gymnasium_env/README.md)。
 14. 复习 [第 13 课：MDP、轨迹与折扣回报](lessons/lesson_13_mdp_return/README.md)。
-15. 开始 [第 14 课：Value、Q-value与Advantage](lessons/lesson_14_value_advantage/README.md)。
-16. 在 [学习进度](docs/progress.md) 中记录实验结论。
+15. 将 [第 14 课：Value、Q-value与Advantage](lessons/lesson_14_value_advantage/README.md) 作为稍后复习材料。
+16. 开始 [第 15 课：两个动作的可视化策略训练](lessons/lesson_15_two_action_training/README.md)。
+17. 在 [学习进度](docs/progress.md) 中记录实验结论。
 
 运行第一课：
 
@@ -141,6 +142,14 @@ python -m lessons.lesson_14_value_advantage.value_advantage
 
 它会从同一状态测试不同第一步动作，具体计算Q、V和Advantage。
 
+运行第十五课：
+
+```bash
+python -m lessons.lesson_15_two_action_training.two_action_training
+```
+
+它会让一个只有两个动作的策略从50%概率开始训练，并生成概率变化曲线和动画。
+
 ## 仓库结构
 
 ```text
@@ -162,7 +171,8 @@ python -m lessons.lesson_14_value_advantage.value_advantage
 │   ├── lesson_11_gravity_compensation/ # 第十一课：动力学与重力补偿
 │   ├── lesson_12_gymnasium_env/        # 第十二课：Gymnasium环境接口
 │   ├── lesson_13_mdp_return/           # 第十三课：MDP与折扣回报
-│   └── lesson_14_value_advantage/      # 第十四课：Value与Advantage
+│   ├── lesson_14_value_advantage/      # 第十四课：Value与Advantage（稍后复习）
+│   └── lesson_15_two_action_training/  # 第十五课：两动作策略训练
 ├── tests/                     # 可重复验证
 ├── guess.py                   # 原有 Git/GitHub 练习，保留
 └── requirements.txt

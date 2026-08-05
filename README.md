@@ -7,23 +7,24 @@
 ## 从这里开始
 
 1. 阅读 [24 周学习计划](docs/learning-plan.md)。
-2. 复习 [第 1 课：单关节 PD 控制](lessons/lesson_01_pd_control/README.md)。
-3. 复习 [第 2 课：轨迹生成与跟踪](lessons/lesson_02_trajectory_control/README.md)。
-4. 复习 [第 3 课：二维二连杆正运动学](lessons/lesson_03_forward_kinematics/README.md)。
-5. 复习 [第 4 课：解析IK与最近解](lessons/lesson_04_inverse_kinematics/README.md)。
-6. 复习 [第 5 课：关节限位与IK可行性](lessons/lesson_05_joint_limits/README.md)。
-7. 复习 [第 6 课：旋转矩阵与齐次变换](lessons/lesson_06_rotation_matrices/README.md)。
-8. 复习 [第 7 课：Jacobian正向速度映射](lessons/lesson_07_jacobian/README.md)。
-9. 复习 [第 8 课：Jacobian逆与速度IK](lessons/lesson_08_velocity_ik/README.md)。
-10. 复习 [第 9 课：Jacobian奇异点](lessons/lesson_09_singularity/README.md)。
-11. 复习 [第 10 课：阻尼最小二乘速度IK](lessons/lesson_10_damped_least_squares/README.md)。
-12. 复习 [第 11 课：单关节动力学与重力补偿](lessons/lesson_11_gravity_compensation/README.md)。
-13. 复习 [第 12 课：第一个Gymnasium机器人环境](lessons/lesson_12_gymnasium_env/README.md)。
-14. 复习 [第 13 课：MDP、轨迹与折扣回报](lessons/lesson_13_mdp_return/README.md)。
-15. 将 [第 14 课：Value、Q-value与Advantage](lessons/lesson_14_value_advantage/README.md) 作为稍后复习材料。
-16. 复习 [第 15 课：两个动作的可视化策略训练](lessons/lesson_15_two_action_training/README.md)。
-17. 开始 [第 16 课：连续动作分布训练](lessons/lesson_16_continuous_action/README.md)。
-18. 在 [学习进度](docs/progress.md) 中记录实验结论。
+2. 阅读 [第 16 课之后的实践学习路线](docs/learning-plan-after-lesson-16.md)。
+3. 复习 [第 1 课：单关节 PD 控制](lessons/lesson_01_pd_control/README.md)。
+4. 复习 [第 2 课：轨迹生成与跟踪](lessons/lesson_02_trajectory_control/README.md)。
+5. 复习 [第 3 课：二维二连杆正运动学](lessons/lesson_03_forward_kinematics/README.md)。
+6. 复习 [第 4 课：解析IK与最近解](lessons/lesson_04_inverse_kinematics/README.md)。
+7. 复习 [第 5 课：关节限位与IK可行性](lessons/lesson_05_joint_limits/README.md)。
+8. 复习 [第 6 课：旋转矩阵与齐次变换](lessons/lesson_06_rotation_matrices/README.md)。
+9. 复习 [第 7 课：Jacobian正向速度映射](lessons/lesson_07_jacobian/README.md)。
+10. 复习 [第 8 课：Jacobian逆与速度IK](lessons/lesson_08_velocity_ik/README.md)。
+11. 复习 [第 9 课：Jacobian奇异点](lessons/lesson_09_singularity/README.md)。
+12. 复习 [第 10 课：阻尼最小二乘速度IK](lessons/lesson_10_damped_least_squares/README.md)。
+13. 复习 [第 11 课：单关节动力学与重力补偿](lessons/lesson_11_gravity_compensation/README.md)。
+14. 复习 [第 12 课：第一个Gymnasium机器人环境](lessons/lesson_12_gymnasium_env/README.md)。
+15. 复习 [第 13 课：MDP、轨迹与折扣回报](lessons/lesson_13_mdp_return/README.md)。
+16. 将 [第 14 课：Value、Q-value与Advantage](lessons/lesson_14_value_advantage/README.md) 作为稍后复习材料。
+17. 复习 [第 15 课：两个动作的可视化策略训练](lessons/lesson_15_two_action_training/README.md)。
+18. 复习 [第 16 课：连续动作分布训练](lessons/lesson_16_continuous_action/README.md)。
+19. 在 [学习进度](docs/progress.md) 中记录实验结论。
 
 运行第一课：
 
@@ -165,6 +166,7 @@ python -m lessons.lesson_16_continuous_action.continuous_action
 .
 ├── docs/
 │   ├── learning-plan.md       # 24 周路线和阶段验收标准
+│   ├── learning-plan-after-lesson-16.md # 第16课后的实践主线
 │   └── progress.md            # 学习日志与实验记录
 ├── lessons/
 │   ├── lesson_01_pd_control/          # 第一课：闭环、PD、控制周期

@@ -24,7 +24,8 @@
 16. 将 [第 14 课：Value、Q-value与Advantage](lessons/lesson_14_value_advantage/README.md) 作为稍后复习材料。
 17. 复习 [第 15 课：两个动作的可视化策略训练](lessons/lesson_15_two_action_training/README.md)。
 18. 复习 [第 16 课：连续动作分布训练](lessons/lesson_16_continuous_action/README.md)。
-19. 在 [学习进度](docs/progress.md) 中记录实验结论。
+19. 开始 [第 17 课：Observation到Action的线性模型](lessons/lesson_17_linear_policy/README.md)。
+20. 在 [学习进度](docs/progress.md) 中记录实验结论。
 
 运行第一课：
 
@@ -160,6 +161,14 @@ python -m lessons.lesson_16_continuous_action.continuous_action
 
 它会训练一个连续动作分布的中心，并展示探索样本如何逐渐移向高分力矩。
 
+运行第十七课：
+
+```bash
+python -m lessons.lesson_17_linear_policy.linear_policy
+```
+
+它会用位置误差和速度训练一个三参数线性策略，再放回单杆环境闭环运行。
+
 ## 仓库结构
 
 ```text
@@ -184,7 +193,8 @@ python -m lessons.lesson_16_continuous_action.continuous_action
 │   ├── lesson_13_mdp_return/           # 第十三课：MDP与折扣回报
 │   ├── lesson_14_value_advantage/      # 第十四课：Value与Advantage（稍后复习）
 │   ├── lesson_15_two_action_training/  # 第十五课：两动作策略训练
-│   └── lesson_16_continuous_action/    # 第十六课：连续动作分布
+│   ├── lesson_16_continuous_action/    # 第十六课：连续动作分布
+│   └── lesson_17_linear_policy/        # 第十七课：线性策略
 ├── tests/                     # 可重复验证
 ├── guess.py                   # 原有 Git/GitHub 练习，保留
 └── requirements.txt

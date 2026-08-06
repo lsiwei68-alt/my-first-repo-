@@ -26,8 +26,9 @@
 18. 复习 [第 16 课：连续动作分布训练](lessons/lesson_16_continuous_action/README.md)。
 19. 复习 [第 17 课：Observation到Action的线性模型](lessons/lesson_17_linear_policy/README.md)。
 20. 复习 [第 18 课：PyTorch神经网络模仿专家](lessons/lesson_18_neural_imitation/README.md)。
-21. 开始 [第 19 课：Checkpoint推理与闭环评估](lessons/lesson_19_inference_evaluation/README.md)。
-22. 在 [学习进度](docs/progress.md) 中记录实验结论。
+21. 复习 [第 19 课：Checkpoint推理与闭环评估](lessons/lesson_19_inference_evaluation/README.md)。
+22. 开始 [第 20 课：策略自己探索并保存Rollout](lessons/lesson_20_policy_exploration/README.md)。
+23. 在 [学习进度](docs/progress.md) 中记录实验结论。
 
 运行第一课：
 
@@ -187,6 +188,14 @@ python -m lessons.lesson_19_inference_evaluation.inference_evaluation
 
 它会加载第十八课checkpoint，测量单次推理，并比较训练范围内、插值和范围外的闭环表现。
 
+运行第二十课：
+
+```bash
+python -m lessons.lesson_20_policy_exploration.policy_exploration
+```
+
+它会让未训练策略从连续动作分布中探索，保存完整rollout，并对比训练时随机动作和评估时均值动作。
+
 ## 仓库结构
 
 ```text
@@ -214,7 +223,8 @@ python -m lessons.lesson_19_inference_evaluation.inference_evaluation
 │   ├── lesson_16_continuous_action/    # 第十六课：连续动作分布
 │   ├── lesson_17_linear_policy/        # 第十七课：线性策略
 │   ├── lesson_18_neural_imitation/     # 第十八课：神经网络模仿专家
-│   └── lesson_19_inference_evaluation/ # 第十九课：推理与闭环评估
+│   ├── lesson_19_inference_evaluation/ # 第十九课：推理与闭环评估
+│   └── lesson_20_policy_exploration/   # 第二十课：策略探索与Rollout
 ├── tests/                     # 可重复验证
 ├── guess.py                   # 原有 Git/GitHub 练习，保留
 └── requirements.txt

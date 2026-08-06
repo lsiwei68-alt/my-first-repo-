@@ -24,8 +24,9 @@
 16. 将 [第 14 课：Value、Q-value与Advantage](lessons/lesson_14_value_advantage/README.md) 作为稍后复习材料。
 17. 复习 [第 15 课：两个动作的可视化策略训练](lessons/lesson_15_two_action_training/README.md)。
 18. 复习 [第 16 课：连续动作分布训练](lessons/lesson_16_continuous_action/README.md)。
-19. 开始 [第 17 课：Observation到Action的线性模型](lessons/lesson_17_linear_policy/README.md)。
-20. 在 [学习进度](docs/progress.md) 中记录实验结论。
+19. 复习 [第 17 课：Observation到Action的线性模型](lessons/lesson_17_linear_policy/README.md)。
+20. 开始 [第 18 课：PyTorch神经网络模仿专家](lessons/lesson_18_neural_imitation/README.md)。
+21. 在 [学习进度](docs/progress.md) 中记录实验结论。
 
 运行第一课：
 
@@ -169,6 +170,14 @@ python -m lessons.lesson_17_linear_policy.linear_policy
 
 它会用位置误差和速度训练一个三参数线性策略，再放回单杆环境闭环运行。
 
+运行第十八课：
+
+```bash
+python -m lessons.lesson_18_neural_imitation.neural_imitation
+```
+
+它会在CPU上用小型PyTorch网络模仿专家，并比较线性模型、神经网络和专家的闭环轨迹。
+
 ## 仓库结构
 
 ```text
@@ -194,7 +203,8 @@ python -m lessons.lesson_17_linear_policy.linear_policy
 │   ├── lesson_14_value_advantage/      # 第十四课：Value与Advantage（稍后复习）
 │   ├── lesson_15_two_action_training/  # 第十五课：两动作策略训练
 │   ├── lesson_16_continuous_action/    # 第十六课：连续动作分布
-│   └── lesson_17_linear_policy/        # 第十七课：线性策略
+│   ├── lesson_17_linear_policy/        # 第十七课：线性策略
+│   └── lesson_18_neural_imitation/     # 第十八课：神经网络模仿专家
 ├── tests/                     # 可重复验证
 ├── guess.py                   # 原有 Git/GitHub 练习，保留
 └── requirements.txt

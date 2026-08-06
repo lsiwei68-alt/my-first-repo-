@@ -30,8 +30,9 @@
 22. 复习 [第 20 课：策略自己探索并保存Rollout](lessons/lesson_20_policy_exploration/README.md)。
 23. 复习 [第 21 课：用真实Rollout理解Return、Value和Advantage](lessons/lesson_21_rollout_value_advantage/README.md)。
 24. 复习 [第 22 课：最小Actor-Critic训练](lessons/lesson_22_actor_critic/README.md)。
-25. 开始 [第 23 课：PPO为什么限制策略更新](lessons/lesson_23_ppo_clipping/README.md)。
-26. 在 [学习进度](docs/progress.md) 中记录实验结论。
+25. 复习 [第 23 课：PPO为什么限制策略更新](lessons/lesson_23_ppo_clipping/README.md)。
+26. 开始 [第 24 课：完整最小PPO训练](lessons/lesson_24_minimal_ppo/README.md)。
+27. 在 [学习进度](docs/progress.md) 中记录实验结论。
 
 运行第一课：
 
@@ -223,6 +224,14 @@ python -m lessons.lesson_23_ppo_clipping.ppo_clipping
 
 它会用第22课的真实动作样本计算新旧策略概率比，并画出正负Advantage下PPO clipping的限制效果。
 
+运行第二十四课：
+
+```bash
+python -m lessons.lesson_24_minimal_ppo.minimal_ppo
+```
+
+它会运行完整PPO循环：固定old log probability与Advantage，在同一批Rollout上执行4个mini-batch epoch，再重新采样。
+
 ## 仓库结构
 
 ```text
@@ -254,7 +263,8 @@ python -m lessons.lesson_23_ppo_clipping.ppo_clipping
 │   ├── lesson_20_policy_exploration/   # 第二十课：策略探索与Rollout
 │   ├── lesson_21_rollout_value_advantage/ # 第二十一课：Return、Value与Advantage
 │   ├── lesson_22_actor_critic/         # 第二十二课：最小Actor-Critic
-│   └── lesson_23_ppo_clipping/         # 第二十三课：PPO clipping
+│   ├── lesson_23_ppo_clipping/         # 第二十三课：PPO clipping
+│   └── lesson_24_minimal_ppo/          # 第二十四课：完整最小PPO
 ├── tests/                     # 可重复验证
 ├── guess.py                   # 原有 Git/GitHub 练习，保留
 └── requirements.txt

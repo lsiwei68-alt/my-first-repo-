@@ -60,10 +60,14 @@
 - [x] 第 22 课：理解正负Advantage怎样改变采样动作概率
 - [x] 第 22 课：区分Actor loss、Critic loss和评估Return
 - [x] 第 22 课：观察未经约束的策略更新为什么可能波动
-- [ ] 第 23 课：理解old policy是采集当前Rollout时的Actor快照
-- [ ] 第 23 课：读懂新旧动作概率密度比ratio
-- [ ] 第 23 课：分别解释正负Advantage时的clipping边界
-- [ ] 第 23 课：区分PPO clipping、动作限幅和梯度裁剪
+- [x] 第 23 课：理解old policy是采集当前Rollout时的Actor快照
+- [x] 第 23 课：读懂新旧动作概率密度比ratio
+- [x] 第 23 课：分别解释正负Advantage时的clipping边界
+- [x] 第 23 课：区分PPO clipping、动作限幅和梯度裁剪
+- [ ] 第 24 课：区分一批Rollout内固定字段与每个epoch重算字段
+- [ ] 第 24 课：读懂PPO的rollout、epoch和mini-batch三层循环
+- [ ] 第 24 课：观察第一批数据重复训练时ratio与clip fraction变化
+- [ ] 第 24 课：比较PPO与最小Actor-Critic的数据量和评估效果
 
 ## 第 1 课实验记录
 
@@ -478,6 +482,18 @@ action = w_error * position_error + w_velocity * velocity + bias
 5. 负Advantage为什么重点限制ratio不能降得过低：
 6. clipping范围 `[0.8,1.2]` 限制的是动作还是概率比：
 7. PPO为什么可以在同一批Rollout上做多个小更新：
+
+## 第 24 课实验记录
+
+记录：
+
+1. 每次PPO update收集多少Rollout和transition：
+2. 一批数据训练多少epoch，每个mini-batch多少条：
+3. 一批epoch内固定的五个字段：
+4. 每次mini-batch重新计算的四个字段：
+5. 第一批数据在epoch 0～4的example ratio和clip fraction：
+6. 训练前后的评估Return、最终角度和误差：
+7. PPO与第22课Actor-Critic分别使用多少transition：
 
 ## 问题清单
 

@@ -32,8 +32,9 @@
 24. 复习 [第 22 课：最小Actor-Critic训练](lessons/lesson_22_actor_critic/README.md)。
 25. 复习 [第 23 课：PPO为什么限制策略更新](lessons/lesson_23_ppo_clipping/README.md)。
 26. 复习 [第 24 课：完整最小PPO训练](lessons/lesson_24_minimal_ppo/README.md)。
-27. 开始 [第 25 课：标准Pendulum-v1与Stable-Baselines3](lessons/lesson_25_standard_pendulum/README.md)。
-28. 在 [学习进度](docs/progress.md) 中记录实验结论。
+27. 复习 [第 25 课：标准Pendulum-v1与Stable-Baselines3](lessons/lesson_25_standard_pendulum/README.md)。
+28. 开始 [第 26 课：多随机种子与可靠评估](lessons/lesson_26_multi_seed_evaluation/README.md)。
+29. 在 [学习进度](docs/progress.md) 中记录实验结论。
 
 运行第一课：
 
@@ -241,6 +242,14 @@ python -m lessons.lesson_25_standard_pendulum.standard_pendulum
 
 它会逐项检查Gymnasium官方`Pendulum-v1`接口，并用Stable-Baselines3的PPO完成短训练和独立评估。
 
+运行第二十六课：
+
+```bash
+python -m lessons.lesson_26_multi_seed_evaluation.multi_seed
+```
+
+它会使用3个训练seed重复同一PPO实验，并始终在同一组10个评估seed上比较最终策略。
+
 ## 仓库结构
 
 ```text
@@ -274,7 +283,8 @@ python -m lessons.lesson_25_standard_pendulum.standard_pendulum
 │   ├── lesson_22_actor_critic/         # 第二十二课：最小Actor-Critic
 │   ├── lesson_23_ppo_clipping/         # 第二十三课：PPO clipping
 │   ├── lesson_24_minimal_ppo/          # 第二十四课：完整最小PPO
-│   └── lesson_25_standard_pendulum/    # 第二十五课：标准环境与成熟PPO库
+│   ├── lesson_25_standard_pendulum/    # 第二十五课：标准环境与成熟PPO库
+│   └── lesson_26_multi_seed_evaluation/ # 第二十六课：多seed可靠评估
 ├── tests/                     # 可重复验证
 ├── guess.py                   # 原有 Git/GitHub 练习，保留
 └── requirements.txt

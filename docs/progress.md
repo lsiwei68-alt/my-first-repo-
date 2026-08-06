@@ -68,10 +68,14 @@
 - [x] 第 24 课：读懂PPO的rollout、epoch和mini-batch三层循环
 - [x] 第 24 课：观察第一批数据重复训练时ratio与clip fraction变化
 - [x] 第 24 课：比较PPO与最小Actor-Critic的数据量和评估效果
-- [ ] 第 25 课：读懂标准环境的observation_space和action_space
-- [ ] 第 25 课：逐项计算Pendulum-v1的reward并理解越接近0越好
-- [ ] 第 25 课：区分terminated与TimeLimit造成的truncated
-- [ ] 第 25 课：把SB3的learn/predict/save对应到自己的PPO数据流
+- [x] 第 25 课：读懂标准环境的observation_space和action_space
+- [x] 第 25 课：逐项计算Pendulum-v1的reward并理解越接近0越好
+- [x] 第 25 课：区分terminated与TimeLimit造成的truncated
+- [x] 第 25 课：把SB3的learn/predict/save对应到自己的PPO数据流
+- [ ] 第 26 课：区分训练seed与评估seed
+- [ ] 第 26 课：固定评估条件，只改变训练随机性
+- [ ] 第 26 课：报告多次训练的均值、标准差和单次结果
+- [ ] 第 26 课：理解一次成功训练不能代表算法稳定可靠
 
 ## 第 1 课实验记录
 
@@ -510,6 +514,18 @@ action = w_error * position_error + w_velocity * velocity + bias
 5. 4个环境、每环境1024步时Rollout Buffer有多少transition：
 6. 训练前后10回合平均Return与标准差：
 7. `model.learn`、`model.predict`和`model.save`分别对应什么：
+
+## 第 26 课实验记录
+
+记录：
+
+1. 本课的3个训练seed：
+2. 固定的10个评估seed：
+3. 每个训练seed的最终平均Return：
+4. 3次训练最终成绩的均值与标准差：
+5. 最好与最差训练seed之间相差多少：
+6. 为什么不能让每个模型使用不同评估seed：
+7. 如果正式发布实验结果，还应增加什么：
 
 ## 问题清单
 

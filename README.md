@@ -33,8 +33,9 @@
 25. 复习 [第 23 课：PPO为什么限制策略更新](lessons/lesson_23_ppo_clipping/README.md)。
 26. 复习 [第 24 课：完整最小PPO训练](lessons/lesson_24_minimal_ppo/README.md)。
 27. 复习 [第 25 课：标准Pendulum-v1与Stable-Baselines3](lessons/lesson_25_standard_pendulum/README.md)。
-28. 开始 [第 26 课：多随机种子与可靠评估](lessons/lesson_26_multi_seed_evaluation/README.md)。
-29. 在 [学习进度](docs/progress.md) 中记录实验结论。
+28. 复习 [第 26 课：多随机种子与可靠评估](lessons/lesson_26_multi_seed_evaluation/README.md)。
+29. 开始 [第 27 课：并行采样与GPU准备](lessons/lesson_27_parallel_gpu_readiness/README.md)。
+30. 在 [学习进度](docs/progress.md) 中记录实验结论。
 
 运行第一课：
 
@@ -250,6 +251,15 @@ python -m lessons.lesson_26_multi_seed_evaluation.multi_seed
 
 它会使用3个训练seed重复同一PPO实验，并始终在同一组10个评估seed上比较最终策略。
 
+运行第二十七课：
+
+```bash
+python -m lessons.lesson_27_parallel_gpu_readiness.parallel_sampling
+python -m lessons.lesson_27_parallel_gpu_readiness.gpu_preflight
+```
+
+它会测量CPU向量环境的批量shape和采样吞吐，并生成租赁GPU服务器前的只读硬件检查结果。
+
 ## 仓库结构
 
 ```text
@@ -284,7 +294,8 @@ python -m lessons.lesson_26_multi_seed_evaluation.multi_seed
 │   ├── lesson_23_ppo_clipping/         # 第二十三课：PPO clipping
 │   ├── lesson_24_minimal_ppo/          # 第二十四课：完整最小PPO
 │   ├── lesson_25_standard_pendulum/    # 第二十五课：标准环境与成熟PPO库
-│   └── lesson_26_multi_seed_evaluation/ # 第二十六课：多seed可靠评估
+│   ├── lesson_26_multi_seed_evaluation/ # 第二十六课：多seed可靠评估
+│   └── lesson_27_parallel_gpu_readiness/ # 第二十七课：并行采样与GPU准备
 ├── tests/                     # 可重复验证
 ├── guess.py                   # 原有 Git/GitHub 练习，保留
 └── requirements.txt

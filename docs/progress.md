@@ -72,10 +72,14 @@
 - [x] 第 25 课：逐项计算Pendulum-v1的reward并理解越接近0越好
 - [x] 第 25 课：区分terminated与TimeLimit造成的truncated
 - [x] 第 25 课：把SB3的learn/predict/save对应到自己的PPO数据流
-- [ ] 第 26 课：区分训练seed与评估seed
-- [ ] 第 26 课：固定评估条件，只改变训练随机性
-- [ ] 第 26 课：报告多次训练的均值、标准差和单次结果
-- [ ] 第 26 课：理解一次成功训练不能代表算法稳定可靠
+- [x] 第 26 课：区分训练seed与评估seed
+- [x] 第 26 课：固定评估条件，只改变训练随机性
+- [x] 第 26 课：报告多次训练的均值、标准差和单次结果
+- [x] 第 26 课：理解一次成功训练不能代表算法稳定可靠
+- [ ] 第 27 课：理解向量环境的Observation和Action batch shape
+- [ ] 第 27 课：区分环境并行数量与单个Episode长度
+- [ ] 第 27 课：比较CPU顺序向量化与GPU并行物理
+- [ ] 第 27 课：完成租赁GPU服务器的只读硬件预检
 
 ## 第 1 课实验记录
 
@@ -526,6 +530,18 @@ action = w_error * position_error + w_velocity * velocity + bias
 5. 最好与最差训练seed之间相差多少：
 6. 为什么不能让每个模型使用不同评估seed：
 7. 如果正式发布实验结果，还应增加什么：
+
+## 第 27 课实验记录
+
+记录：
+
+1. 1、4、16、64个环境的Observation batch shape：
+2. 每种配置采集的实际transition数量：
+3. 本机CPU各配置的transitions/s：
+4. 为什么增加CPU向量环境不一定线性加速：
+5. GPU服务器名称、显存、内存、系统和驱动：
+6. 训练时为什么使用headless：
+7. 什么时候开始按小时租GPU最划算：
 
 ## 问题清单
 

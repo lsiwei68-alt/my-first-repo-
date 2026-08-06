@@ -56,10 +56,14 @@
 - [x] 第 21 课：区分当步reward、事后Return和事前Value预测
 - [x] 第 21 课：用具体数字理解Advantage等于实际减预计
 - [x] 第 21 课：理解Value网络只预测成绩、不直接输出动作
-- [ ] 第 22 课：理解一次Actor-Critic更新的四个固定步骤
-- [ ] 第 22 课：理解正负Advantage怎样改变采样动作概率
-- [ ] 第 22 课：区分Actor loss、Critic loss和评估Return
-- [ ] 第 22 课：观察未经约束的策略更新为什么可能波动
+- [x] 第 22 课：理解一次Actor-Critic更新的四个固定步骤
+- [x] 第 22 课：理解正负Advantage怎样改变采样动作概率
+- [x] 第 22 课：区分Actor loss、Critic loss和评估Return
+- [x] 第 22 课：观察未经约束的策略更新为什么可能波动
+- [ ] 第 23 课：理解old policy是采集当前Rollout时的Actor快照
+- [ ] 第 23 课：读懂新旧动作概率密度比ratio
+- [ ] 第 23 课：分别解释正负Advantage时的clipping边界
+- [ ] 第 23 课：区分PPO clipping、动作限幅和梯度裁剪
 
 ## 第 1 课实验记录
 
@@ -462,6 +466,18 @@ action = w_error * position_error + w_velocity * velocity + bias
 5. 训练后确定性策略的Return和最终角度：
 6. 为什么训练中间的评估Return不保证单调上升：
 7. Actor和Critic中哪个会在部署时输出机器人动作：
+
+## 第 23 课实验记录
+
+记录：
+
+1. `ratio=1`、大于1、小于1分别表示什么：
+2. 正Advantage样本的动作、old mean和Advantage：
+3. new mean变为0.05时，该动作的ratio是多少：
+4. 正Advantage为什么限制ratio不能靠继续增大获得收益：
+5. 负Advantage为什么重点限制ratio不能降得过低：
+6. clipping范围 `[0.8,1.2]` 限制的是动作还是概率比：
+7. PPO为什么可以在同一批Rollout上做多个小更新：
 
 ## 问题清单
 

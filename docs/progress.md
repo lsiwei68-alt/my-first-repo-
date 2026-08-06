@@ -48,10 +48,14 @@
 - [x] 第 19 课：理解每20ms的观测、推理、动作保持循环
 - [x] 第 19 课：区分整段RMS、稳态RMS、稳定和成功
 - [x] 第 19 课：观察训练分布外输入的失败风险
-- [ ] 第 20 课：区分策略输出的均值、采样动作和实际限幅动作
-- [ ] 第 20 课：理解训练时探索、评估时使用均值动作
-- [ ] 第 20 课：读懂一条rollout中的observation、action和reward
-- [ ] 第 20 课：理解本课只收集数据、尚未更新网络
+- [x] 第 20 课：区分策略输出的均值、采样动作和实际限幅动作
+- [x] 第 20 课：理解训练时探索、评估时使用均值动作
+- [x] 第 20 课：读懂一条rollout中的observation、action和reward
+- [x] 第 20 课：理解本课只收集数据、尚未更新网络
+- [ ] 第 21 课：从已完成rollout末尾向前计算每一步Return
+- [ ] 第 21 课：区分当步reward、事后Return和事前Value预测
+- [ ] 第 21 课：用具体数字理解Advantage等于实际减预计
+- [ ] 第 21 课：理解Value网络只预测成绩、不直接输出动作
 
 ## 第 1 课实验记录
 
@@ -430,6 +434,18 @@ action = w_error * position_error + w_velocity * velocity + bias
 5. rollout中每一行的五项observation分别表示什么：
 6. 随机探索rollout和均值评估rollout的return：
 7. 本课有没有根据reward更新网络参数：
+
+## 第 21 课实验记录
+
+记录：
+
+1. 折扣因子gamma和一帧对应的时间：
+2. 最后三步的reward和Return怎样从后向前计算：
+3. `t=0s`时的单步reward、Return、Value和Advantage：
+4. `t=1s`时的四个数：
+5. Value网络的训练数据来自哪里，有没有专家action标签：
+6. Advantage为正、为负分别表示什么：
+7. 为什么运行时不能直接得到真实Return：
 
 ## 问题清单
 

@@ -2,6 +2,7 @@ import unittest
 
 import numpy as np
 
+from lessons.lesson_26_multi_seed_evaluation.animate_pendulum import pendulum_endpoint
 from lessons.lesson_26_multi_seed_evaluation.multi_seed import (
     train_multiple_seeds,
     validate_training_seeds,
@@ -9,6 +10,16 @@ from lessons.lesson_26_multi_seed_evaluation.multi_seed import (
 
 
 class MultiSeedEvaluationTest(unittest.TestCase):
+    def test_pendulum_endpoint_uses_zero_angle_as_upright(self) -> None:
+        self.assertAlmostEqual(pendulum_endpoint(0.0)[0], 0.0)
+        self.assertAlmostEqual(pendulum_endpoint(0.0)[1], 1.0)
+        self.assertAlmostEqual(pendulum_endpoint(np.pi)[0], 0.0)
+        self.assertAlmostEqual(pendulum_endpoint(np.pi)[1], -1.0)
+
+    def test_pendulum_length_must_be_positive(self) -> None:
+        with self.assertRaises(ValueError):
+            pendulum_endpoint(0.0, length=0.0)
+
     def test_training_seeds_must_be_unique(self) -> None:
         with self.assertRaises(ValueError):
             validate_training_seeds([1, 1])

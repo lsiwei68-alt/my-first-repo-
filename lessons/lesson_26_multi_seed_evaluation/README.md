@@ -195,7 +195,38 @@ outputs/lesson_26_best_ppo.zip
 
 其中checkpoint保存评估均值最高的模型，但图和终端会报告全部3次结果。
 
-## 10. 本课验收
+## 10. 生成单摆动画
+
+训练完成后，不需要重新训练。直接加载保存的最佳模型：
+
+```bash
+python -m lessons.lesson_26_multi_seed_evaluation.animate_pendulum
+```
+
+默认使用评估seed `1004`。它从接近竖直向下的 `-179.7°` 开始，比接近直立的seed更容易观察摆起过程。程序逐步执行：
+
+```text
+当前Observation
+→ PPO Actor确定性推理
+→ 输出关节力矩
+→ Pendulum-v1前进一步
+→ 按真实theta绘制下一帧
+```
+
+生成：
+
+```text
+outputs/lesson_26_trained_pendulum.gif
+```
+
+GIF按20帧每秒播放。环境每步是0.05秒，因此动画时间和仿真时间一致：
+
+```text
+1 / 0.05 = 20 Hz
+200步 / 20 Hz = 10秒
+```
+
+## 11. 本课验收
 
 1. training seed和evaluation seed分别控制什么？
 2. 为什么3个模型必须使用相同的evaluation seed？

@@ -28,8 +28,9 @@
 20. 复习 [第 18 课：PyTorch神经网络模仿专家](lessons/lesson_18_neural_imitation/README.md)。
 21. 复习 [第 19 课：Checkpoint推理与闭环评估](lessons/lesson_19_inference_evaluation/README.md)。
 22. 复习 [第 20 课：策略自己探索并保存Rollout](lessons/lesson_20_policy_exploration/README.md)。
-23. 开始 [第 21 课：用真实Rollout理解Return、Value和Advantage](lessons/lesson_21_rollout_value_advantage/README.md)。
-24. 在 [学习进度](docs/progress.md) 中记录实验结论。
+23. 复习 [第 21 课：用真实Rollout理解Return、Value和Advantage](lessons/lesson_21_rollout_value_advantage/README.md)。
+24. 开始 [第 22 课：最小Actor-Critic训练](lessons/lesson_22_actor_critic/README.md)。
+25. 在 [学习进度](docs/progress.md) 中记录实验结论。
 
 运行第一课：
 
@@ -205,6 +206,14 @@ python -m lessons.lesson_21_rollout_value_advantage.rollout_value_advantage
 
 它会读取第二十课的真实rollout，从后向前计算Return，再训练一个小Value网络预测通常成绩并得到Advantage。
 
+运行第二十二课：
+
+```bash
+python -m lessons.lesson_22_actor_critic.actor_critic
+```
+
+它会交替收集rollout、训练Critic并用Advantage更新Actor，展示策略从零均值动作逐渐学会到达目标。
+
 ## 仓库结构
 
 ```text
@@ -234,7 +243,8 @@ python -m lessons.lesson_21_rollout_value_advantage.rollout_value_advantage
 │   ├── lesson_18_neural_imitation/     # 第十八课：神经网络模仿专家
 │   ├── lesson_19_inference_evaluation/ # 第十九课：推理与闭环评估
 │   ├── lesson_20_policy_exploration/   # 第二十课：策略探索与Rollout
-│   └── lesson_21_rollout_value_advantage/ # 第二十一课：Return、Value与Advantage
+│   ├── lesson_21_rollout_value_advantage/ # 第二十一课：Return、Value与Advantage
+│   └── lesson_22_actor_critic/         # 第二十二课：最小Actor-Critic
 ├── tests/                     # 可重复验证
 ├── guess.py                   # 原有 Git/GitHub 练习，保留
 └── requirements.txt

@@ -52,10 +52,14 @@
 - [x] 第 20 课：理解训练时探索、评估时使用均值动作
 - [x] 第 20 课：读懂一条rollout中的observation、action和reward
 - [x] 第 20 课：理解本课只收集数据、尚未更新网络
-- [ ] 第 21 课：从已完成rollout末尾向前计算每一步Return
-- [ ] 第 21 课：区分当步reward、事后Return和事前Value预测
-- [ ] 第 21 课：用具体数字理解Advantage等于实际减预计
-- [ ] 第 21 课：理解Value网络只预测成绩、不直接输出动作
+- [x] 第 21 课：从已完成rollout末尾向前计算每一步Return
+- [x] 第 21 课：区分当步reward、事后Return和事前Value预测
+- [x] 第 21 课：用具体数字理解Advantage等于实际减预计
+- [x] 第 21 课：理解Value网络只预测成绩、不直接输出动作
+- [ ] 第 22 课：理解一次Actor-Critic更新的四个固定步骤
+- [ ] 第 22 课：理解正负Advantage怎样改变采样动作概率
+- [ ] 第 22 课：区分Actor loss、Critic loss和评估Return
+- [ ] 第 22 课：观察未经约束的策略更新为什么可能波动
 
 ## 第 1 课实验记录
 
@@ -446,6 +450,18 @@ action = w_error * position_error + w_velocity * velocity + bias
 5. Value网络的训练数据来自哪里，有没有专家action标签：
 6. Advantage为正、为负分别表示什么：
 7. 为什么运行时不能直接得到真实Return：
+
+## 第 22 课实验记录
+
+记录：
+
+1. 训练前确定性策略的Return和最终角度：
+2. 一轮更新收集多少条rollout和transition：
+3. Critic用什么作为输入与训练目标：
+4. Actor loss中的动作、Advantage分别来自哪里：
+5. 训练后确定性策略的Return和最终角度：
+6. 为什么训练中间的评估Return不保证单调上升：
+7. Actor和Critic中哪个会在部署时输出机器人动作：
 
 ## 问题清单
 

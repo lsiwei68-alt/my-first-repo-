@@ -34,8 +34,9 @@
 26. 复习 [第 24 课：完整最小PPO训练](lessons/lesson_24_minimal_ppo/README.md)。
 27. 复习 [第 25 课：标准Pendulum-v1与Stable-Baselines3](lessons/lesson_25_standard_pendulum/README.md)。
 28. 复习 [第 26 课：多随机种子与可靠评估](lessons/lesson_26_multi_seed_evaluation/README.md)。
-29. 开始 [第 27 课：并行采样与GPU准备](lessons/lesson_27_parallel_gpu_readiness/README.md)。
-30. 在 [学习进度](docs/progress.md) 中记录实验结论。
+29. 复习 [第 27 课：并行采样与GPU准备](lessons/lesson_27_parallel_gpu_readiness/README.md)。
+30. 开始 [第 28 课：Isaac Lab G1人形机器人训练](lessons/lesson_28_isaaclab_g1_training/README.md)。
+31. 在 [学习进度](docs/progress.md) 中记录实验结论。
 
 运行第一课：
 
@@ -260,6 +261,8 @@ python -m lessons.lesson_27_parallel_gpu_readiness.gpu_preflight
 
 它会测量CPU向量环境的批量shape和采样吞吐，并生成租赁GPU服务器前的只读硬件检查结果。
 
+第二十八课使用远端RTX 4090运行Isaac Lab 2.2.1的G1人形机器人速度策略。训练命令、真实Observation/Action/Reward、官方源码快照和结果说明见课程讲义。
+
 ## 仓库结构
 
 ```text
@@ -295,7 +298,8 @@ python -m lessons.lesson_27_parallel_gpu_readiness.gpu_preflight
 │   ├── lesson_24_minimal_ppo/          # 第二十四课：完整最小PPO
 │   ├── lesson_25_standard_pendulum/    # 第二十五课：标准环境与成熟PPO库
 │   ├── lesson_26_multi_seed_evaluation/ # 第二十六课：多seed可靠评估
-│   └── lesson_27_parallel_gpu_readiness/ # 第二十七课：并行采样与GPU准备
+│   ├── lesson_27_parallel_gpu_readiness/ # 第二十七课：并行采样与GPU准备
+│   └── lesson_28_isaaclab_g1_training/   # 第二十八课：远端G1人形训练
 ├── tests/                     # 可重复验证
 ├── guess.py                   # 原有 Git/GitHub 练习，保留
 └── requirements.txt

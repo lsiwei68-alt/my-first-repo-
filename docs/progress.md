@@ -76,10 +76,15 @@
 - [x] 第 26 课：固定评估条件，只改变训练随机性
 - [x] 第 26 课：报告多次训练的均值、标准差和单次结果
 - [x] 第 26 课：理解一次成功训练不能代表算法稳定可靠
-- [ ] 第 27 课：理解向量环境的Observation和Action batch shape
-- [ ] 第 27 课：区分环境并行数量与单个Episode长度
-- [ ] 第 27 课：比较CPU顺序向量化与GPU并行物理
-- [ ] 第 27 课：完成租赁GPU服务器的只读硬件预检
+- [x] 第 27 课：理解向量环境的Observation和Action batch shape
+- [x] 第 27 课：区分环境并行数量与单个Episode长度
+- [x] 第 27 课：比较CPU顺序向量化与GPU并行物理
+- [x] 第 27 课：完成租赁GPU服务器的只读硬件预检
+- [ ] 第 28 课：读懂G1的123维Observation和37维Action
+- [ ] 第 28 课：理解关节目标、底层执行器和50 Hz策略频率
+- [ ] 第 28 课：逐项理解16项Reward及其权重
+- [x] 第 28 课：完成4096环境的RSL-RL PPO训练
+- [x] 第 28 课：比较早期与最终checkpoint视频
 
 ## 第 1 课实验记录
 
@@ -542,6 +547,20 @@ action = w_error * position_error + w_velocity * velocity + bias
 5. GPU服务器名称、显存、内存、系统和驱动：
 6. 训练时为什么使用headless：
 7. 什么时候开始按小时租GPU最划算：
+
+## 第 28 课实验记录
+
+记录：
+
+1. 远端GPU、Isaac Sim、Isaac Lab和PyTorch版本：RTX 4090 24 GB、Isaac Sim 5.0.0、Isaac Lab 2.2.1、PyTorch 2.7.0+cu128
+2. Observation总维数及7个组成字段：
+3. Action的37维分别控制什么，是否直接表示力矩：
+4. physics dt、policy dt和decimation：
+5. 每次PPO更新采集多少transition：4096 × 24 = 98,304
+6. 早期、中期、最终Mean reward和episode length：iter 0为-0.71/13.41步，iter 300为19.0/1000步，iter 1499为28.10/1000步
+7. 训练总耗时、总transition和峰值显存：24分51秒、147,456,000条、约4.96 GB
+8. 早期checkpoint视频现象：无法保持平衡，反复倒地和重置
+9. 最终checkpoint视频现象：可稳定保持完整20秒episode并跟踪速度命令
 
 ## 问题清单
 

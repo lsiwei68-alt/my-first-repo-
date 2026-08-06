@@ -64,10 +64,14 @@
 - [x] 第 23 课：读懂新旧动作概率密度比ratio
 - [x] 第 23 课：分别解释正负Advantage时的clipping边界
 - [x] 第 23 课：区分PPO clipping、动作限幅和梯度裁剪
-- [ ] 第 24 课：区分一批Rollout内固定字段与每个epoch重算字段
-- [ ] 第 24 课：读懂PPO的rollout、epoch和mini-batch三层循环
-- [ ] 第 24 课：观察第一批数据重复训练时ratio与clip fraction变化
-- [ ] 第 24 课：比较PPO与最小Actor-Critic的数据量和评估效果
+- [x] 第 24 课：区分一批Rollout内固定字段与每个epoch重算字段
+- [x] 第 24 课：读懂PPO的rollout、epoch和mini-batch三层循环
+- [x] 第 24 课：观察第一批数据重复训练时ratio与clip fraction变化
+- [x] 第 24 课：比较PPO与最小Actor-Critic的数据量和评估效果
+- [ ] 第 25 课：读懂标准环境的observation_space和action_space
+- [ ] 第 25 课：逐项计算Pendulum-v1的reward并理解越接近0越好
+- [ ] 第 25 课：区分terminated与TimeLimit造成的truncated
+- [ ] 第 25 课：把SB3的learn/predict/save对应到自己的PPO数据流
 
 ## 第 1 课实验记录
 
@@ -494,6 +498,18 @@ action = w_error * position_error + w_velocity * velocity + bias
 5. 第一批数据在epoch 0～4的example ratio和clip fraction：
 6. 训练前后的评估Return、最终角度和误差：
 7. PPO与第22课Actor-Critic分别使用多少transition：
+
+## 第 25 课实验记录
+
+记录：
+
+1. Pendulum-v1三维Observation分别是什么：
+2. Action范围、shape和物理单位：
+3. Reward三个惩罚项分别是什么，为什么最好成绩是0：
+4. 一回合多少步，结束时terminated与truncated分别是什么：
+5. 4个环境、每环境1024步时Rollout Buffer有多少transition：
+6. 训练前后10回合平均Return与标准差：
+7. `model.learn`、`model.predict`和`model.save`分别对应什么：
 
 ## 问题清单
 

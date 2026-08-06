@@ -1,183 +1,355 @@
-# 第23课：PPO为什么限制策略更新
+# 第23课：PPO到底在重复使用什么
 
-## 1. 问题来自“重复使用旧数据”
+## 1. 先给出答案
 
-第22课每轮这样做：
-
-```text
-旧Actor采集3200条transition
-→ Actor只更新一次
-→ 丢弃数据并重新采集
-```
-
-这比较保守，但数据只使用一次。我们希望同一批数据训练多个mini-batch epoch，提高利用率。
-
-问题是Actor第一次更新后已经变化。继续使用同一批数据时：
+同一批Rollout被重复训练时，下面的数据确实已经确定，不会改变：
 
 ```text
-数据中的action来自旧Actor
-正在训练的是新Actor
+observation
+当时采样的action
+reward和Return
+Advantage
+old policy当时选择该action的概率
 ```
 
-如果新Actor变化太大，旧数据就越来越不能代表新Actor现在会访问的动作和状态。
-
-## 2. Old policy到底是什么
-
-Old policy不是另一个长期训练的模型。它是采集当前Rollout时Actor的冻结快照：
+但是Actor更新一次以后，网络参数改变了。因此下面这些量每次都要重新计算：
 
 ```text
-采集前：复制 Actor → old policy
-采集时：保存 old policy选择每个action的log probability
-训练时：old probability保持不变，new probability随更新变化
+当前Actor在该observation下输出的new mean
+当前Actor选择旧action的new probability
+new probability / old probability
+本次loss
+本次梯度
 ```
 
-下一批Rollout开始时，当前Actor又会成为新的old policy。
+PPO重复使用的是同一批“经历和评分”，不是重复得到完全相同的训练结果。
 
-## 3. 沿用第22课真实样本
+## 2. 先看第22课的一条真实数据
 
-第22课第一批数据中有一行：
+这条数据在Rollout完成后已经固定：
 
 ```text
-old mean = 0
-sampled raw action = +0.539
-normalized Advantage = +0.358
-std = 0.35
+observation：杆在0°、速度0、目标60°
+old Actor mean：0.000
+实际采样action：+0.539
+Advantage：+0.358
+old probability：由mean=0、std=0.35的分布计算
 ```
 
-正Advantage表示这次动作的结果比预计好，Actor应该提高它的概率。
+`Advantage=+0.358`的含义是：
 
-旧Actor在该动作处有一个概率密度。Actor更新mean以后，可以重新计算新概率密度。
+> 这次采样动作 `+0.539` 后的实际结果，比该状态下通常预计的结果好。
 
-## 4. Ratio表示动作概率改变了多少
-
-PPO计算：
+所以训练方向是：
 
 ```text
-ratio = new policy对已保存action的概率密度
-        -----------------------------------
-        old policy当时对该action的概率密度
+提高在这个observation下再次采到action=+0.539附近的概率
 ```
 
-快速解释：
+注意，这句话说的是“提高这个已采样动作的概率”，暂时没有直接说mean一定增大。
+
+## 3. Advantage确定，为什么每次训练结果还会变化
+
+第一次使用这条数据时：
+
+```text
+new Actor还等于old Actor
+new mean = 0.000
+ratio = new probability / old probability = 1.000
+```
+
+优化器根据正Advantage更新Actor，使mean朝 `+0.539`靠近。假设一次小更新后：
+
+```text
+new mean = 0.030
+```
+
+虽然Rollout中的action和Advantage都没有改变，但新Actor已经改变。重新计算得到：
+
+```text
+action仍然是+0.539
+Advantage仍然是+0.358
+old probability仍然不变
+new probability变大
+ratio约为1.137
+```
+
+第二次使用同一条数据，再做一个小更新后，假设：
+
+```text
+new mean = 0.050
+ratio约为1.234
+```
+
+因此三次计算并不相同：
+
+| 时刻 | 固定action | 固定Advantage | 当前new mean | 重新计算的ratio |
+|---|---:|---:|---:|---:|
+| 采集完成 | +0.539 | +0.358 | 0.000 | 1.000 |
+| 更新一次后 | +0.539 | +0.358 | 0.030 | 约1.137 |
+| 再更新后 | +0.539 | +0.358 | 0.050 | 约1.234 |
+
+固定的是训练样本，变化的是正在被训练的Actor。
+
+这和普通监督学习相似：
+
+```text
+同一张图片和同一个标签不变
+但网络每训练一个epoch，预测、loss和梯度都会改变
+```
+
+## 4. Advantage正负不直接等于mean增减
+
+Advantage决定的是：提高还是降低“已采样action”的概率。
+
+mean怎样移动，还要看action在当前mean的哪一侧。
+
+假设当前mean为0：
+
+| 采样action | Advantage | 希望怎样改变该action概率 | mean倾向 |
+|---:|---:|---|---|
+| +0.5 | 正 | 提高 `+0.5` 概率 | mean向右增大 |
+| -0.5 | 正 | 提高 `-0.5` 概率 | mean向左减小 |
+| +0.5 | 负 | 降低 `+0.5` 概率 | mean远离它，向左减小 |
+| -0.5 | 负 | 降低 `-0.5` 概率 | mean远离它，向右增大 |
+
+所以不能只根据：
+
+```text
+Advantage > 0
+```
+
+就断言mean一定增大。准确说法是：
+
+```text
+Advantage > 0 → mean倾向于靠近已采样action
+Advantage < 0 → mean倾向于远离已采样action
+```
+
+如果网络还会学习标准差，策略也可能通过改变分布宽度来改变动作概率。本课程暂时固定 `std=0.35`，因此主要观察mean变化。
+
+## 5. 为什么一次更新不能把方向走完
+
+一批数据不是只有一条，而是例如3200条：
+
+```text
+样本1：obs_A下，希望提高action=+0.5的概率
+样本2：obs_B下，希望提高action=-0.3的概率
+样本3：obs_C下，希望降低action=+0.8的概率
+...
+```
+
+Actor使用同一组神经网络参数处理所有observation。一次 `optimizer.step()` 只是综合3200条梯度后移动一小步：
+
+```text
+3200条样本提出不同要求
+        ↓
+梯度取平均
+        ↓
+网络参数移动一小步
+```
+
+一次更新通常不能同时充分满足所有样本。因此可以把同一批数据打乱、分成mini-batch，再训练多个epoch。
+
+例如：
+
+```text
+3200条transition
+mini-batch size = 400
+每个epoch有8个mini-batch更新
+训练4个epoch共32次optimizer.step()
+```
+
+每次都使用相同的固定样本字段，但用最新Actor重新计算new mean、new probability、ratio和loss。
+
+## 6. 为什么又不能无限重复使用
+
+这些action是old Actor采样出来的。如果Actor已经变化很大：
+
+```text
+旧数据描述的是old Actor会做什么
+当前训练的是已经明显不同的new Actor
+```
+
+旧Rollout就越来越不能代表new Actor现在会遇到的状态和动作分布。
+
+如果仍然对同一批数据训练很多次，可能出现：
+
+```text
+某些正Advantage动作的概率被推得极高
+某些负Advantage动作的概率被压得极低
+Actor离产生数据时的策略越来越远
+下一次真实Rollout表现突然下降
+```
+
+所以问题不是Advantage不确定，而是：
+
+> 这份确定的Advantage是针对old Actor采集到的经历计算的，不能无限指导一个已经改变很多的Actor。
+
+## 7. PPO是什么
+
+PPO全称：
+
+```text
+Proximal Policy Optimization
+近端策略优化
+```
+
+三个词分别表示：
+
+```text
+Policy：Actor表示的动作策略
+Optimization：利用Rollout更新网络参数
+Proximal：更新后的策略保持在old policy附近
+```
+
+PPO不是一个新的控制器，也不是新的网络结构。它是训练Actor和Critic的方法。
+
+它主要解决：
+
+```text
+怎样让同一批Rollout训练多个epoch
+同时降低Actor一次变化过大的风险
+```
+
+## 8. Old probability和New probability
+
+收集Rollout时保存：
+
+```text
+observation_t
+action_t
+old_log_probability_t
+reward_t
+value_t
+```
+
+其中 `old_log_probability` 在整个PPO训练阶段固定。
+
+每次mini-batch更新时：
+
+```text
+同一个observation_t输入当前Actor
+        ↓
+得到当前new mean
+        ↓
+计算旧action_t在当前分布下的new_log_probability
+        ↓
+ratio = exp(new_log_probability - old_log_probability)
+```
+
+ratio含义：
 
 | ratio | 含义 |
 |---:|---|
-| 1.0 | 新旧Actor同样容易选择这个动作 |
-| 1.2 | 新Actor选择它的密度是旧Actor的1.2倍 |
-| 0.8 | 新Actor选择它的密度只剩旧Actor的0.8倍 |
+| 1.0 | 当前Actor和old Actor同样容易选择这个动作 |
+| 1.2 | 当前Actor选择这个动作的概率密度是原来的1.2倍 |
+| 0.8 | 当前Actor选择这个动作的概率密度只剩原来的0.8倍 |
 
-连续动作中“精确取某个数”的概率为零，严格说这里比较的是概率密度；为了阅读方便通常仍简称动作概率。
+连续动作严格比较的是概率密度，但通常简称动作概率。
 
-## 5. 很小的mean变化也可能造成明显ratio变化
+## 9. Clipping如何限制重复利用
 
-对于真实样本 `action=+0.539`：
-
-```text
-old mean = 0.00 → ratio = 1.000
-new mean = 0.05 → ratio ≈ 1.23
-new mean = 0.30 → ratio明显超过1.2
-```
-
-虽然mean只移动0.05，但这个位于分布右侧的动作已经变得约1.23倍容易出现。
-
-这解释了为什么只看网络参数变化量或mean差值并不直观；PPO直接观察已采样动作的新旧概率比。
-
-## 6. 正Advantage时限制上边界
-
-普通目标会计算：
+本课设置：
 
 ```text
-ratio × Advantage
+epsilon = 0.2
+参考范围 = [0.8, 1.2]
 ```
 
-当Advantage为正，ratio越大，目标越好。同一批旧数据反复训练可能持续把ratio推得很大。
-
-PPO设置 `epsilon=0.2`，把用于目标计算的ratio限制到最多1.2：
+对于正Advantage样本 `action=+0.539`：
 
 ```text
-positive A：
-ratio 1.0 → 继续鼓励提高概率
-ratio 1.1 → 继续鼓励
-ratio 1.2 → 到达收益上限
-ratio 1.8 → 不再因为这条旧样本获得额外收益
+ratio=1.000 → 可以继续提高它的概率
+ratio=1.137 → 仍然可以继续
+ratio=1.234 → 已超过1.2，不再因为这条样本获得额外收益
+ratio=2.595 → 普通目标继续变好，但PPO目标仍停在1.2对应的收益
 ```
 
-它不是把实际ratio强行改回1.2，而是让越过边界以后，这条样本不再提供继续向外推的收益。
+程序实际输出：
 
-## 7. 负Advantage时限制下边界
+| new mean | ratio | 普通目标 `ratio×A` | PPO clipped目标 |
+|---:|---:|---:|---:|
+| 0.00 | 1.000 | 0.358 | 0.358 |
+| 0.05 | 1.234 | 0.441 | 0.429 |
+| 0.30 | 2.595 | 0.929 | 0.429 |
 
-第22课另一个真实样本：
+当ratio从1.234继续升到2.595时，这条旧样本不再给Actor额外奖励。
+
+注意：clipping不是强制把实际ratio改成1.2。它只是让越过边界的有利变化不再改善目标。其他样本共享网络参数，仍可能让该ratio继续变化。
+
+## 10. 负Advantage对应另一侧
+
+另一条真实数据：
 
 ```text
 old mean = 0
-sampled action = -0.443
-normalized Advantage = -0.849
+action = -0.443
+Advantage = -0.849
 ```
 
-负Advantage要求降低该动作概率。但也不能使用一条旧样本把概率无限降低：
+因为Advantage为负，应该降低该动作概率。当前mean向正方向移动，会远离 `-0.443`：
+
+| new mean | ratio | 普通目标 | PPO clipped目标 |
+|---:|---:|---:|---:|
+| 0.00 | 1.000 | -0.849 | -0.849 |
+| 0.05 | 0.826 | -0.702 | -0.702 |
+| 0.30 | 0.234 | -0.199 | -0.679 |
+
+PPO最大化目标。普通目标从 `-0.849` 提升到 `-0.199`，会继续奖励把这个动作概率压得更低；PPO在ratio低于0.8后，不再提供额外收益。
+
+快速记忆：
 
 ```text
-negative A：
-ratio 1.0 → 可以降低概率
-ratio 0.9 → 可以继续降低
-ratio 0.8 → 到达收益边界
-ratio 0.3 → 不再因为这条旧样本获得额外收益
+正Advantage：防止为了收益把ratio推得过高
+负Advantage：防止为了收益把ratio压得过低
 ```
 
-因此正负Advantage对应不同危险方向：
+## 11. 完整PPO的一批数据怎样使用
 
 ```text
-正A：防止ratio升得过高
-负A：防止ratio降得过低
+步骤1：冻结当前Actor为old policy
+
+步骤2：用old policy收集Rollout
+       保存obs、action、reward、old log probability、value
+
+步骤3：计算固定的Return和Advantage
+
+步骤4：开始epoch 1
+       用当前Actor重新计算new probability和ratio
+       更新Actor与Critic
+
+步骤5：开始epoch 2
+       obs、action、Advantage、old probability仍然不变
+       当前Actor已经变化
+       所以重新计算的new probability、ratio和梯度会变化
+
+步骤6：训练几个epoch后停止使用该批数据
+
+步骤7：用更新后的Actor收集下一批新Rollout
 ```
 
-## 8. min公式为什么看起来绕
+因此可以分成两类：
 
-PPO每条样本使用：
-
-```text
-min(
-    ratio × Advantage,
-    clip(ratio, 0.8, 1.2) × Advantage
-)
-```
-
-`min`总是选择更保守、收益更低的那个结果：
-
-- 正A且ratio太高：选择1.2倍的收益；
-- 负A且ratio太低：选择0.8倍的结果；
-- 更新朝错误方向时，PPO不会用clipping把错误遮住，仍保留不利目标推动它回来。
-
-现在不需要背公式，只需记住“不给离旧策略太远的有利更新继续加分”。
-
-## 9. PPO clipping不是什么
-
-三个容易混淆的限制：
-
-| 名称 | 限制对象 |
+| 在一批PPO epoch中固定 | 每次更新重新计算 |
 |---|---|
-| Action clipping | 交给环境的动作必须位于 `[-1,1]` |
-| Gradient clipping | 防止一次反向传播的梯度数值过大 |
-| PPO ratio clipping | 限制偏离旧策略带来的目标收益 |
+| Observation | Current Actor mean |
+| Sampled action | New log probability |
+| Old log probability | Probability ratio |
+| Return | PPO Actor loss |
+| Advantage | Gradient |
 
-PPO clipping不直接限制关节角、力矩或网络参数，也不能单独保证机器人安全。
+## 12. PPO clipping不等于其他限制
 
-## 10. 为什么这样就能重复使用数据
+| 名称 | 限制什么 |
+|---|---|
+| Action clipping | 交给环境的动作限制在 `[-1,1]` |
+| Gradient clipping | 限制一次反向传播的梯度范数 |
+| PPO ratio clipping | 限制偏离old policy带来的目标收益 |
 
-同一批Rollout可以分成mini-batch训练多个epoch：
+PPO clipping不直接限制力矩、关节角或网络参数，也不能单独保证机器人安全。
 
-```text
-固定old log probability
-epoch 1：更新new Actor
-epoch 2：重新计算new probability和ratio
-epoch 3：继续更新，但clipping限制过度收益
-```
-
-PPO因此比第22课“一批数据只更新一次”更充分利用样本，同时降低策略一步变化过大的风险。
-
-注意它只是降低风险，不保证每次更新后Return一定提高。实际实现还会观察KL散度、entropy、value loss和独立评估。
-
-## 11. 运行
+## 13. 运行本课图表
 
 ```bash
 cd /home/yanjw/repo/my-first-repo
@@ -185,25 +357,19 @@ source .venv/bin/activate
 python -m lessons.lesson_23_ppo_clipping.ppo_clipping
 ```
 
-这节不训练机器人策略，运行只需一两秒，生成：
+生成：
 
 ```text
 outputs/lesson_23_ppo_clipping.png
 ```
 
-图中依次展示动作分布、ratio变化、正Advantage clipping和负Advantage clipping。
+这节只计算概率密度、ratio和clipped目标，不重新训练机器人策略。
 
-## 12. 下一课
+## 14. 本课只检查四句话
 
-下一课把PPO真正放回单杆环境：
+1. Advantage在同一批PPO训练中是固定的。
+2. Advantage正负控制的是已采样action概率的提高或降低，不直接等于mean增减。
+3. Actor每更新一次，new probability、ratio、loss和梯度都会改变。
+4. PPO允许一批数据做多个小更新，但不允许从远离old policy继续获得额外收益。
 
-```text
-并行/批量Rollout
-→ 保存old log probability
-→ 计算Return与Advantage
-→ 多个mini-batch epoch
-→ clipped Actor更新和Critic更新
-→ 独立确定性评估
-```
-
-训练仍限制在10分钟以内，并与第22课最小Actor-Critic结果比较。
+下一课才会把这套过程实现成完整单杆PPO训练。

@@ -36,7 +36,8 @@
 28. 复习 [第 26 课：多随机种子与可靠评估](lessons/lesson_26_multi_seed_evaluation/README.md)。
 29. 复习 [第 27 课：并行采样与GPU准备](lessons/lesson_27_parallel_gpu_readiness/README.md)。
 30. 开始 [第 28 课：Isaac Lab G1人形机器人训练](lessons/lesson_28_isaaclab_g1_training/README.md)。
-31. 在 [学习进度](docs/progress.md) 中记录实验结论。
+31. 完成 [第 29—32 课：混合地形、机械臂操作与高速跑](lessons/lesson_29_project_pipeline/README.md)。
+32. 在 [学习进度](docs/progress.md) 中记录实验结论。
 
 运行第一课：
 
@@ -263,6 +264,8 @@ python -m lessons.lesson_27_parallel_gpu_readiness.gpu_preflight
 
 第二十八课使用远端RTX 4090运行Isaac Lab 2.2.1的G1人形机器人速度策略。训练命令、真实Observation/Action/Reward、官方源码快照和结果说明见课程讲义。
 
+第二十九至三十二课完成G1/Go2混合地形、Franka抓取/抽屉和Go2高速跑。课程保留了并发性能反例、奖励过稀失败实验、reward hacking、强制楼梯评估、训练曲线和17段原始录像。
+
 ## 仓库结构
 
 ```text
@@ -299,7 +302,8 @@ python -m lessons.lesson_27_parallel_gpu_readiness.gpu_preflight
 │   ├── lesson_25_standard_pendulum/    # 第二十五课：标准环境与成熟PPO库
 │   ├── lesson_26_multi_seed_evaluation/ # 第二十六课：多seed可靠评估
 │   ├── lesson_27_parallel_gpu_readiness/ # 第二十七课：并行采样与GPU准备
-│   └── lesson_28_isaaclab_g1_training/   # 第二十八课：远端G1人形训练
+│   ├── lesson_28_isaaclab_g1_training/   # 第二十八课：远端G1人形训练
+│   └── lesson_29_project_pipeline/       # 第二十九至三十二课：地形、操作与高速跑
 ├── tests/                     # 可重复验证
 ├── guess.py                   # 原有 Git/GitHub 练习，保留
 └── requirements.txt

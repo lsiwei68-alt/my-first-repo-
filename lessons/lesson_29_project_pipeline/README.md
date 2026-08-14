@@ -115,7 +115,7 @@ TensorBoard事件文件
 
 ```text
 outputs/lesson_29_31_remote_runs/
-├── project_29_g1_rough/              # 完整日志、配置、checkpoint和5类录像
+├── project_29_g1_rough/              # 完整日志、配置、checkpoint和6类录像
 ├── project_30_go2_rough/
 ├── project_31_franka_lift/
 ├── project_31_franka_drawer/
@@ -125,6 +125,7 @@ outputs/lesson_29_31_remote_runs/
 ├── *_training.csv / *_training.png   # 逐迭代数据与曲线
 ├── contact_sheets/                   # 视频抽帧验收图
 ├── comparisons/                      # 早/中/末与双足/四足并排视频
+├── support/                          # 传输包、临时诊断与远端运行记录归档
 └── video_manifest.txt                # 分辨率、帧数和时长验证
 ```
 

@@ -39,6 +39,10 @@
 31. 完成 [第 29—32 课：混合地形、机械臂操作与高速跑](lessons/lesson_29_project_pipeline/README.md)。
 32. 在 [学习进度](docs/progress.md) 中记录实验结论。
 
+训练录像、曲线和最终策略保存在
+[精选学习成果](learning_artifacts/README.md)。其中的大二进制由 Git LFS 管理；
+换电脑后运行 `git lfs pull` 即可下载。
+
 运行第一课：
 
 ```bash

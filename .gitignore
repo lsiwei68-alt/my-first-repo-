@@ -10,3 +10,6 @@ checkpoints/
 *.pt
 *.pth
 
+# Curated, portable policies are intentionally versioned through Git LFS.
+!learning_artifacts/**/*.onnx
+!learning_artifacts/**/*.pt
